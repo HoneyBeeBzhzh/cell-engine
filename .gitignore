@@ -1,0 +1,19 @@
+# --- COMPILED BINARIES ---
+*.exe
+*.dll
+*.o
+*.obj
+*.a
+*.lib
+
+# --- DEBUG FILES ---
+*.pdb
+*.ilk
+
+# --- BUILD DIRECTORIES ---
+build/
+bin/
+out/
+
+# --- EDITOR CONFIGURATION ---
+.vscode/

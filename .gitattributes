@@ -1,0 +1,9 @@
+# --- DEFAULT TEXT HANDLING ---
+* text=auto
+
+# --- SOURCE FILES ---
+*.c text eol=lf
+*.h text eol=lf
+
+# --- DOCUMENTATION ---
+*.md text eol=lf
