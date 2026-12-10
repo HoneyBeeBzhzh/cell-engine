@@ -26,3 +26,15 @@ if(CMAKE_C_COMPILER_ID MATCHES "GNU|Clang")
         -Wextra
     )
 endif()
+
+# --- BUILD IDENTIFICATION ---
+add_custom_target(identify_build ALL
+    COMMAND "${CMAKE_COMMAND}"
+        "-DSOURCE_DIR=${CMAKE_SOURCE_DIR}"
+        "-DOUTPUT_DIR=${CMAKE_BINARY_DIR}/artifacts"
+        "-DEXECUTABLE=$<TARGET_FILE:cell_engine>"
+        -P "${CMAKE_SOURCE_DIR}/cmake/IdentifyBuild.cmake"
+
+    DEPENDS cell_engine
+    VERBATIM
+)
