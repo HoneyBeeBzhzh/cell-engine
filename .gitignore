@@ -17,3 +17,6 @@ out/
 
 # --- EDITOR CONFIGURATION ---
 .vscode/
+
+# --- EXPERIMENTAL CODE ---
+garbage/
