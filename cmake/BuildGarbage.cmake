@@ -16,6 +16,29 @@ if(NOT EXISTS "${SOURCE_FILE}")
     message(FATAL_ERROR "Source file does not exist")
 endif()
 
+# --- VALIDATE SOURCE LOCATION ---
+get_filename_component(
+    GARBAGE_DIR "${SOURCE_DIR}/garbage" REALPATH
+)
+
+get_filename_component(
+    SOURCE_REAL_PATH "${SOURCE_FILE}" REALPATH
+)
+
+file(RELATIVE_PATH
+    SOURCE_RELATIVE_PATH
+    "${GARBAGE_DIR}"
+    "${SOURCE_REAL_PATH}"
+)
+
+if(IS_ABSOLUTE "${SOURCE_RELATIVE_PATH}"
+   OR SOURCE_RELATIVE_PATH MATCHES "^\\.\\.(/|$)")
+
+    message(FATAL_ERROR
+        "Source file must be located inside garbage/"
+    )
+endif()
+
 get_filename_component(
     SOURCE_EXTENSION "${SOURCE_FILE}" EXT
 )
