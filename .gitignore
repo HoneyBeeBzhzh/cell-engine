@@ -16,7 +16,13 @@ bin/
 out/
 
 # --- EDITOR CONFIGURATION ---
-.vscode/
+# VS Code
+.vscode/*
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+# Local CMake configuration
+CMakeUserPresets.json
 
 # --- EXPERIMENTAL CODE ---
 garbage/
